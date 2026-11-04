@@ -20,7 +20,9 @@ export const markAsWatched = (movies, id) =>
 };
 
 export const renameActor = (movie, index, newName) => {
-  const copy = { ...movie };
-  copy.cast[index].name = newName;
-  return copy;
+  return{...movie,cast:movie.cast.map((actor,i)=>{
+    if(i===index)
+      return{...actor,name:newName};
+  })
+  }
 };
